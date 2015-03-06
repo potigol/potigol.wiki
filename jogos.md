@@ -45,3 +45,43 @@ enquanto resposta  <> "igual" faça
 fim
 escreva "Consegui!"
 ```
+
+### Jogo da Velha
+
+``` python
+# Jogo da Velha
+escreva "===== Jogo da Velha ====="
+jogo = Matriz.mutavel(3, 3, " ") 
+
+var jogadas := 0
+var vitória := falso
+var jogador := "X"
+
+escreva jogo.mapeie(_.junte("|")).junte("\n-+-+-\n")
+enquanto jogadas < 9 e não vitória faça
+  escreva "Jogador {jogador}, qual a sua jogada?"
+  x, y = leia_inteiro
+  se jogo[x][y] == " " então
+    jogo[x][y] := jogador
+    jogador := se jogador == "X" então "O" senão "X" fim
+    jogadas := jogadas + 1
+    escreva jogo.mapeie(_.junte("|")).junte("\n-+-+-\n")
+  fim
+  
+  # Verificar se alguém venceu
+  para i de 1 até 3 faça
+    se (jogo[i][1] == jogo[i][2] e jogo[i][1] == jogo[i][3] e jogo[i][1] <> " ") ou    # linha[i]
+       (jogo[1][i] == jogo[2][i] e jogo[1][i] == jogo[3][i] e jogo[1][i] <> " ") então # coluna[i]
+      vitória := verdadeiro
+    fim
+  fim
+  se jogo[2][2] <> " " e (
+       (jogo[1][1] == jogo[2][2] e jogo[1][1] == jogo[3][3]) ou      # diagonal 1
+       (jogo[3][1] == jogo[2][2] e jogo[3][1] == jogo[1][3])         # diagonal 2
+     ) então  
+    vitória := verdadeiro
+  fim  
+fim
+
+escreva "Fim de Jogo"
+```
