@@ -1,0 +1,1 @@
+Mais detalhes da Linguagem Potigol: http://potigol.github.io
